@@ -1,0 +1,47 @@
+# Build outputs
+*.o
+*.a
+*.elf
+*.elf.syms
+*.bin.dump
+.o/
+/bin/
+/revision.inc
+/CHDK/MODULES/*.flt
+/CHDK/LUALIB/GEN/
+/CHDK/DATA/logo.dat
+/doc/camnotes.txt
+/doc/readme.txt
+/lib/font/font_8x16_uni_packed.h
+/lib/lang/lang_str.h
+/modules/exportlist.inc
+/modules/module_exportlist.h
+/modules/module_hashlist.c
+/loader/*/main.bin
+/platform/*/sub/*/main.bin
+/platform/*/sub/*/bin_compat.h
+/tools/sig_ref_*.bin
+/tools/code_gen
+/tools/dancingbits
+/tools/elf2flt/elf2flt
+/tools/elf2flt/fltdump
+/tools/finsig_dryos
+/tools/finsig_vxworks
+/tools/font_8x16_pack
+/tools/gen_conf_lua
+/tools/gensig_dryos
+/tools/gensig_vxworks
+/tools/makeexport
+/tools/makelang
+/tools/packfi2/fi2enc
+/tools/pakwif
+
+# Python
+__pycache__/
+*.pyc
+
+# armcheck build output
+tools/lut3d/armcheck/out/
+
+# macOS folder metadata
+.DS_Store
