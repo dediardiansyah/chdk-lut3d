@@ -24,14 +24,21 @@ PLATFORM=${PLATFORM:-ixus105_sd1300}
 PLATFORMSUB=${PLATFORMSUB:-100d}
 echo "camera $PLATFORM, firmware $PLATFORMSUB"
 
-MSYS_NO_PATHCONV=1 docker run --rm -v "$src:/src" -e PLATFORM="$PLATFORM" -e PLATFORMSUB="$PLATFORMSUB" ubuntu:22.04 sh -c '
+# the toolchain lives in a local image, downloaded on the first build only
+# (remove it with `docker rmi chdk-lut3d-build` to download it again)
+IMAGE=chdk-lut3d-build
+if ! docker image inspect "$IMAGE" > /dev/null 2>&1; then
+    echo "installing the toolchain (first build only)..."
+    docker build -q -t "$IMAGE" - <<'EOF'
+FROM ubuntu:22.04
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+    gcc-arm-none-eabi binutils-arm-none-eabi make gcc libc6-dev zip git ca-certificates > /dev/null \
+    && rm -rf /var/lib/apt/lists/* && git config --global --add safe.directory "*"
+EOF
+fi
+
+MSYS_NO_PATHCONV=1 docker run --rm -v "$src:/src" -e PLATFORM="$PLATFORM" -e PLATFORMSUB="$PLATFORMSUB" "$IMAGE" sh -c '
 set -e
-export DEBIAN_FRONTEND=noninteractive
-echo "installing the toolchain..."
-apt-get update -qq
-apt-get install -y -qq --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi \
-    make gcc libc6-dev zip git ca-certificates > /dev/null
-git config --global --add safe.directory "*"
 git clone -q /src /build
 cd /build
 if [ -s /src/bin/changes.patch ]; then

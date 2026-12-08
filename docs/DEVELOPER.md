@@ -163,7 +163,8 @@ cd chdk-lut3d
 # 1. run the PC tests
 tools/lut3d/run_tests.sh      # Windows: powershell -ExecutionPolicy Bypass -File tools\lut3d\run_tests.ps1
 
-# 2. build the camera files (a few minutes; Docker must be running)
+# 2. build the camera files (a few minutes; Docker must be running; the first
+#    build also downloads the toolchain into the local image chdk-lut3d-build)
 ./build.sh
 ```
 
